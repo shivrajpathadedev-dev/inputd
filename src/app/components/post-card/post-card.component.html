@@ -1,0 +1,37 @@
+
+<!-- <ng-container *ngIf="getPost.length>0"> -->
+<div class="row" *ngIf="getPost.length>0; else noPosts">
+    
+ <div class="col-md-4 mt-2"  *ngFor="let post of getPost">
+     <mat-card>
+        <mat-card-title>
+            <h3>{{post.title}}</h3>
+        </mat-card-title>
+          
+        <mat-card-content>
+             <p>
+                {{post.body}}
+            </p>
+        </mat-card-content>
+            <mat-card-actions class="d-flex justify-content-between">
+                    <button mat-fab color="primary">
+                <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-fab color="warn">
+                <mat-icon>delete</mat-icon>
+            </button>
+            </mat-card-actions>
+
+        </mat-card>
+    </div>
+     </div>
+
+
+     <ng-template #noPosts>
+        <p class="alert alert-info">
+            No Post Data Is Not Available!!!!
+        </p>
+     </ng-template>
+   
+
+<!-- </ng-container> -->
